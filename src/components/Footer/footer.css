@@ -6,6 +6,7 @@ footer{
     align-items: center;
     width: 100%;
     padding: 20px;
+    color: aliceblue;
 }
 
 footer img { max-width: 100%; }
@@ -17,10 +18,13 @@ footer div{
     width: 30%;
 }
 
-a{ color: #57C278; }
+a{
+    color: #57C278;
+    text-decoration: none;
+}
 
 a:hover, a:focus{ color: #DB6EBF; }
 
 .cute{ color: pink; }
 
-:hover .cute, :focus .cute{ color: rgb(219, 119, 135); }
+a:hover .cute, a:focus .cute{ color: rgb(219, 119, 135); }

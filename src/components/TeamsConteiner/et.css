@@ -1,0 +1,11 @@
+.teamlessConteiner{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    background-image: url("../../../public/images/fundo.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}

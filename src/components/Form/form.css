@@ -23,7 +23,7 @@ form{
     margin: 2rem;
     padding: 2%;
     background-color: #F2F2F2;
-    width: 80%;
+    width: max-content;
     border-radius: 20px;
     box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.08);
 }
@@ -44,7 +44,7 @@ form input{
     margin: 0;
 }
 
-button{
+form button{
     font-size: 1.1rem;
     padding: 1.5rem;
     border-radius: 15px;
@@ -53,6 +53,16 @@ button{
     margin: 20px 0;
 }
 
-button:hover, button:focus{ background-color: #57C278; }
+form button:hover, form button:focus{ background-color: #57C278; }
 
 button:hover{ cursor: pointer; }
+
+.wraping{
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}

@@ -6,11 +6,21 @@ export default function MemberCard (params) {
 
         <div className="memberCard" style={{ background: `linear-gradient(to bottom, ${params.backgroundColor} 40%, #F2F2F2 40%)` }}>
 
-            <img src={params.image} alt={`Foto de perfil de ${params.name}`}/>
+            <button className="eraseButton" onClick={() => params.onDelete(params.key)}>
 
-            <h4>{params.name}</h4>
+                <img src="/images/X.svg" alt={`Apagar ${params.name}`}/>
 
-            <p>{params.role}</p>
+            </button>
+
+            <div>
+
+                <img src={params.image} alt={`Foto de perfil de ${params.name}`}/>
+
+                <h4>{params.name}</h4>
+
+                <p>{params.role}</p>
+
+            </div>
 
         </div>
     )

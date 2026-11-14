@@ -8,17 +8,29 @@ export default function Footer () {
 
             <div>
 
-                <img src="/images/fb.png" alt="Ícone do Facebook"/>
+                <a href="https://github.com/Guilherme-Porto-Silva" target="_blank" rel="noreferrer">
 
-                <img src="/images/tw.png" alt="Ícone do Tweeter"/>
+                    <img src="/images/fb.png" alt="Ícone do Facebook"/>
 
-                <img src="/images/ig.png" alt="Ícone do Instagram"/>
+                </a>
+
+                <a href="https://github.com/Guilherme-Porto-Silva" target="_blank" rel="noreferrer">
+
+                    <img src="/images/tw.png" alt="Ícone do Tweeter"/>
+
+                </a>
+
+                <a href="https://github.com/Guilherme-Porto-Silva" target="_blank" rel="noreferrer">
+
+                    <img src="/images/ig.png" alt="Ícone do Instagram"/>
+
+                </a>
 
             </div>
 
             <img src="/images/logo.png" alt="Organo logo"/>
 
-            <span>Desenvolvido pelo <a href="https://github.com/Guilherme-Porto-Silva" target="_blank">Guigui-chan <span className="cute">S2</span></a></span>
+            <span>Desenvolvido pelo <a href="https://github.com/Guilherme-Porto-Silva" target="_blank" rel="noreferrer">Guigui-chan <span className="cute">S2</span></a></span>
 
         </footer>
 
