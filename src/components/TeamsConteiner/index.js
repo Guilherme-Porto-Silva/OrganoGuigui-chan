@@ -6,7 +6,7 @@ export default function TeamsConteiner (params) {
 
   function eraseMember (key) {
     
-    params.setMembersState(params.membersState.filter(member => member.key != key))
+    params.setTeamState(params.teamsState[members].filter(member => member.key != key))
   }
 
   function setTeamColor (color, target) {
@@ -33,7 +33,7 @@ export default function TeamsConteiner (params) {
             
             team => <Team name={team.name} key={team.id} color={team.color}
         
-            members={params.membersState.filter(member => member.teamState == team.name)}
+            members={params.teamsState[members].filter(member => member.teamState == team.name)}
         
             onDelete={eraseMember} setColor={setTeamColor} memberKeyCreationMethod={params.createUniqueId} />
           )

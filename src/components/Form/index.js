@@ -31,7 +31,7 @@ export default function Form (props) {
         setTeamsListState("")
     }
 
-//  "{memberNameState, roleState, imageState, teamsListState}" é uma forma mais inxuta de escrever um objeto JavaScript.
+//  "{memberNameState, roleState, imageState}" é uma forma mais inxuta de escrever um objeto JavaScript.
 
 //  Eu poderia ter feito algo parecido com os dicionários do Python e com o J.S.O.N.
 
@@ -45,7 +45,7 @@ export default function Form (props) {
 
             setImageState(`${imageState}.png`)
 
-        const saved = {memberNameState, roleState, imageState, teamsListState}
+        const saved = {memberNameState, roleState, imageState}
 
         props.onCadastrate(saved)
 

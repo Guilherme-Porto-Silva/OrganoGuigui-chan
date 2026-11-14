@@ -22,45 +22,58 @@ export default function App () {
     {
       id: createUniqueId(),
       name: "Escola de programação",
-      color: "#57C278"
+      color: "#57C278",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Escola de Frontend",
-      color: "#82CFFA"
+      color: "#82CFFA",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Escola de Data Science",
-      color: "#A6D157"
+      color: "#A6D157",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Escola de DevOps",
-      color: "#E06B69"
+      color: "#E06B69",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Escola de UX e Design",
-      color: "#DB6EBF"
+      color: "#DB6EBF",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Escola de Mobile",
-      color: "#FFBA05"
+      color: "#FFBA05",
+      members: []
     },
     {
       id: createUniqueId(),
       name: "Inovação e gestão",
-      color: "#FF8A29"
+      color: "#FF8A29",
+      members: {
+        memberName: "",
+        
+        role: "",
+        
+        image: "",
+        
+        teamsList: ""
+      }
     }
   ])
 
-  const [membersState, setMembersState] = useState([])
-
   function cadastrate (cadastratedOne) {
 
-    setMembersState([...membersState, cadastratedOne])
+    setTeamState(teamsState.map(team => team.members = [...team.members, cadastratedOne]))
 
     console.log(`${cadastratedOne.nameState} está, oficialmente, adicionado ao time "${cadastratedOne.teamState}".`)
 }
@@ -78,7 +91,7 @@ export default function App () {
 
       <Form onCadastrate={cadastratedOne => cadastrate(cadastratedOne)} team={teamsState.map(t => t.name)} newTeam={addNewTeam} />
     
-      <TeamsConteiner teamsState={teamsState} setTeamState={setTeamState} membersState={membersState} setMembersState={setMembersState} createUniqueId={createUniqueId} />
+      <TeamsConteiner teamsState={teamsState} setTeamState={setTeamState} createUniqueId={createUniqueId} />
 
       <Footer />
 
