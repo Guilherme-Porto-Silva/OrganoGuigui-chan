@@ -2,40 +2,70 @@ import Team from "../Team"
 
 import "./et.css"
 
+
+
 export default function TeamsConteiner (params) {
 
-  function eraseMember (key) {
+
+
+  function eraseMember(id) {
+
+  params.setTeamState((teams) =>
+
+    teams.map((team) => ({...team, members: team.members.filter((m) => m.id != id),})));
+}
+
+
+
+function setTeamColor(color, target) {
+
+  params.setTeamState((teams) => teams.map((team) => (team.name == target? { ...team, color } : team)) );
+}
+
+
+
+function switchFavorite(id, value) {
+
+  params.setTeamState(
     
-    params.setTeamState(params.teamsState[members].filter(member => member.key != key))
-  }
-
-  function setTeamColor (color, target) {
-    
-//  setTeamState existe apenas aqui em cima
-    
-    params.setTeamState(params.teamsState.map(team => {
-
-          if (team.name == target) team.color = color
-
-          return team
-
-        }
+    (teams) => 
+      
+      teams.map(
+        
+        (team) => (
+          
+          {...team, members: team.members.map((m) => 
+            
+            m.id == id? { ...m, favorite: value }: m),
+          }
+        )
       )
-    )
-  }
+    );
+}
+
+  function onFavorite (id) { switchFavorite(id, true) }
+
+  function onUnfavorite (id) { switchFavorite(id, false) }
     
+
+  
     return (
 
         (params.teamsState.length > 0)? <section className="teamsConteiner">
 
         {
-          params.teamsState.map(
-            
-            team => <Team name={team.name} key={team.id} color={team.color}
-        
-            members={params.teamsState[members].filter(member => member.teamState == team.name)}
-        
-            onDelete={eraseMember} setColor={setTeamColor} memberKeyCreationMethod={params.createUniqueId} />
+          params.teamsState.map(team =>
+          
+          <Team
+            name={team.name}
+            key={team.id}
+            color={team.color}
+            members={team.members}
+            onDelete={eraseMember}
+            setColor={setTeamColor}
+            onFavorite={onFavorite}
+            onUnfavorite={onUnfavorite}
+           />
           )
         }
 

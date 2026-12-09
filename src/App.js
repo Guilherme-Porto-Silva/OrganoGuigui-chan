@@ -10,6 +10,8 @@ import TeamsConteiner from "./components/TeamsConteiner"
 
 import Footer from "./components/Footer"
 
+
+
 export default function App () {
 
 //Funções declaradas aqui em cima porque o formulário tem que conversar com os times.
@@ -19,69 +21,150 @@ export default function App () {
 //Se eu fizer variavelParaEuLer.push(), React não saberá que é para ganchá-la novamente.
 
   const [teamsState, setTeamState] = useState([
+
     {
       id: createUniqueId(),
       name: "Escola de programação",
       color: "#57C278",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Escola de Frontend",
       color: "#82CFFA",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Escola de Data Science",
       color: "#A6D157",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Escola de DevOps",
       color: "#E06B69",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Escola de UX e Design",
       color: "#DB6EBF",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Escola de Mobile",
       color: "#FFBA05",
-      members: []
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     },
+
     {
       id: createUniqueId(),
       name: "Inovação e gestão",
       color: "#FF8A29",
-      members: {
-        memberName: "",
-        
-        role: "",
-        
-        image: "",
-        
-        teamsList: ""
-      }
+      members: [
+          {
+          memberName: "Exemplo da Silva",
+
+          favorite: false,
+          
+          role: "Demonstrador de Estrutura de JSON",
+          
+          image: "/logo192.png"
+        }
+      ]
     }
   ])
 
-  function cadastrate (cadastratedOne) {
 
-    setTeamState(teamsState.map(team => team.members = [...team.members, cadastratedOne]))
 
-    console.log(`${cadastratedOne.nameState} está, oficialmente, adicionado ao time "${cadastratedOne.teamState}".`)
+  function cadastrate (member) {
+
+  setTeamState((currentTeams) =>
+
+    currentTeams.map((team) =>
+
+      team.name === member.team? { ...team, members: [...team.members, { ...member, id: createUniqueId(), favorite: false }] }: team
+    )
+  );
+
+  console.log(`${member.name} está, oficialmente, adicionado ao time "${member.team}".`);
 }
 
-  function addNewTeam (newTeam) {
 
-    setTeamState([...teamsState, {...newTeam, id: createUniqueId() }])
-  }
+
+  function addNewTeam (newTeam) {
+ 
+    setTeamState((current) => [...current, { ...newTeam, id: createUniqueId(), members: [] }]);
+}
+
+
 
   return (//parênteses para fazer um retorno de múltiplas linhas
     

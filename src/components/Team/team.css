@@ -1,4 +1,5 @@
 .team, .emptyTeam{
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -8,8 +9,6 @@
     width: 100%;
     background-image: url("../../../public/images/fundo.png");
 }
-
-.team{ position: relative; }
 
 .team h3{
     border-bottom: 0.25rem solid;
@@ -27,16 +26,32 @@
     gap: 5%;
 }
 
-.colorInput {
+input.colorInput[type="color"] {
+    overflow: visible !important;
+    overflow-clip-margin: 90px !important;
     position: absolute;
     top: 20px;
-    right: 50px;
-    z-index: 10;
-    width: 2rem;
+    left: 50px;
+    width: 5rem;
     height: 2rem;
-    border: 12px solid #fff;
-    border-radius: 50%;
+    border: 2px solid #fff;
     cursor: pointer;
     background-color: black;
     padding: 0;
+    z-index: 8;
+}
+
+input.colorInput[type="color"]:hover::after{
+    overflow: visible !important;
+    overflow-clip-margin: 90px !important;
+    position: absolute;
+    top: 90%;
+    left: 10px;
+    z-index: 9;
+    width: 100%;
+    background-color: darkslateblue;
+    color: aliceblue;
+    border: 1px solid aliceblue;
+    padding: 3px;
+    content: "Mudar a cor do time";
 }

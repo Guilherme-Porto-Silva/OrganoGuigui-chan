@@ -1,13 +1,13 @@
 import "./team.css"
 
-import hexToRgba from "hex-to-rgba"
-
 import MemberCard from "../MemberCard";
 
 export default function Team (params) {
 
-    const color = hexToRgba(params.color, "0.6")
+    //const color = hexToRgba(params.color, "0.6")
 
+    const color = "black"
+    
 //  renderização condicional
 
     return (
@@ -24,14 +24,15 @@ export default function Team (params) {
                     params.members.map(member => 
                     
                         <MemberCard
-
-                            key={`${params.memberKeyCreationMethod()}`}
-                        
-                            name={member.nameState} role={member.roleState}
-                            
-                            image={member.imageState} backgroundColor={params.color}
-                            
+                            key={member.id}
+                            id={member.id}
+                            name={member.name}
+                            role={member.role}
+                            image={member.image}
+                            backgroundColor={params.color}
                             onDelete={params.onDelete}
+                            onFavorite={params.onFavorite}
+                            onUnfavorite={params.onUnfavorite}
                         />
                     )
                 }

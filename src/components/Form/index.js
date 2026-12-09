@@ -1,114 +1,62 @@
-import "./form.css"
-
 import { useState } from "react";
+import Field from "../Field";
+import Dropdown from "../Dropdown";
 
-import Field from "../Field"
+export default function Form(props) {
+  const [member, setMember] = useState({
+    name: "Guigui-chan",
+    role: "Programador",
+    image: "https://github.com/Guilherme-Porto-Silva.png",
+    team: "", // time escolhido no dropdown
+  });
 
-import Dropdown from "../Dropdown"
+  const [team, setTeam] = useState({
+    name: "Escola de fazer tal coisa",
+    color: "#ffffff",
+  });
 
-export default function Form (props) {
+  // Atualiza UMA propriedade sem apagar as outras (imutável)
+  const updateMember = (field) => (value) =>
+    setMember((current) => ({ ...current, [field]: value }));
 
-    const [memberNameState, setMemberNameState] = useState("Guigui-chan")
+  const updateTeam = (field) => (value) =>
+    setTeam((current) => ({ ...current, [field]: value }));
 
-    const [roleState, setRoleState] = useState("Programador")
+  function saveMember(event) {
+    event.preventDefault();
 
-    const [imageState, setImageState] = useState("https://github.com/Guilherme-Porto-Silva.png")
+    let image = member.image;
+    const isImage = /\.(svg|png|jpe?g|pdf)$/i;
+    if (image && !isImage.test(image)) image = `${image}.png`;
 
-    const [teamsListState, setTeamsListState] = useState("Escolha seu time")
+    props.onCadastrate({ ...member, image });
+    setMember({ name: "", role: "", image: "", team: "" });
+  }
 
-    const [teamNameState, setTeamNameState] = useState("Escola de fazer tal coisa")
+  function saveTeam(event) {
+    event.preventDefault();
+    props.newTeam(team);
+  }
 
-    const [colorState, setColorState] = useState("#ffffff")
+  return (
+    <main>
+      <section className="wraping">
+        <form onSubmit={saveTeam}>
+          <h2>Preencha os dados do time</h2>
+          <Field type="text" label="Nome" placeholder="Digite o nome do time" required value={team.name} whenChanged={updateTeam("name")} />
+          <Field type="color" label="Cor" placeholder="Digite o identificador da cor do time" value={team.color} whenChanged={updateTeam("color")} />
+          <button>Criar time</button>
+        </form>
 
-    function clean () {
-
-        setMemberNameState("")
-
-        setRoleState("")
-
-        setImageState("")
-
-        setTeamsListState("")
-    }
-
-//  "{memberNameState, roleState, imageState}" é uma forma mais inxuta de escrever um objeto JavaScript.
-
-//  Eu poderia ter feito algo parecido com os dicionários do Python e com o J.S.O.N.
-
-//  Eu poderia colocar isso no argumento da declaração de uma função, para quebrar o props/params.
-
-    function saveMember (event) {
-
-        event.preventDefault()
-
-        if (!(imageState.includes(".svg") || imageState.includes(".png") || imageState.includes(".jpg") || imageState.includes(".jpeg") || imageState.includes(".pdf")))
-
-            setImageState(`${imageState}.png`)
-
-        const saved = {memberNameState, roleState, imageState}
-
-        props.onCadastrate(saved)
-
-        console.log(`Cadastrei alguém assim: ${saved.memberNameState}, ${saved.roleState}, ${saved.imageState}, ${saved.teamsListState}`)
-
-        clean()
-    }
-
-    function saveTeam (event) {
-
-        event.preventDefault()
-
-        props.newTeam({teamNameState, colorState})
-
-        console.log(`Cadastrei o time ${teamNameState} com a cor ${colorState}!`)
-    }
-
-//  Em "whenChanged={state => setImageState(state)}", state é uma variavel criada agora.
-
-//  Seu nome poderia ser "jabuticaba", desde que seja o mesmo à esquerda e à direita da seta.
-
-    return (
-
-        <main>
-
-            <section className="wraping">
-
-                <form onSubmit={saveTeam}>
-
-                    <h2>Preencha os dados do time</h2>
-
-                    <Field type="text" label="Nome" placeholder="Digite o nome do time" required="1" value={teamNameState} whenChanged={state => setMemberNameState(state)} />
-
-                    <Field type="color" label="Cor" placeholder="Digite o identificador da cor do time" required="0" value={colorState} whenChanged={state => setColorState(state)} />
-
-                    <button>Criar time</button>
-
-                </form>
-
-                <form onSubmit={saveMember}>
-
-                    <h2>Preencha os dados do membro</h2>
-
-                    <Field type="text" label="Nome" placeholder="Digite o nome do membro" required="1" value={memberNameState}
-                    
-                        whenChanged={state => setMemberNameState(state)} />
-
-                    <Field type="text" label="Cargo" placeholder="Digite o nome do cargo do membro" required="1" value={roleState}
-                    
-                        whenChanged={state => setRoleState(state)} />
-
-                    <Field type="text" label="Imagem" placeholder="Digite o endereço da imagem do membro" required="0" value={imageState}
-                    
-                        whenChanged={state => setImageState(state)} />
-
-                    <Dropdown label="Time" items={props.team} whenChanged={tagValue => setTeamsListState(tagValue)}/>
-
-                    <button>Criar card</button>
-
-                </form>
-
-            </section>
-
-        </main>
-    )
+        <form onSubmit={saveMember}>
+          <h2>Preencha os dados do membro</h2>
+          <Field type="text" label="Nome" placeholder="Digite o nome do membro" required value={member.name} whenChanged={updateMember("name")} />
+          <Field type="text" label="Cargo" placeholder="Digite o nome do cargo do membro" required value={member.role} whenChanged={updateMember("role")} />
+          <Field type="text" label="Imagem" placeholder="Digite o endereço da imagem do membro" value={member.image} whenChanged={updateMember("image")} />
+          <Dropdown label="Time" items={props.team} whenChanged={(value) => setMember((c) => ({ ...c, team: value }))} />
+          <button>Criar card</button>
+        </form>
+      </section>
+    </main>
+  );
 }

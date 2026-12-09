@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- emptyS2.svg - Outline heart emoji (no internal fill), centered on a transparent background. Self-contained: no external fonts, images, or references. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Outline heart emoji">
+  <title>Outline heart emoji (❤️, no fill)</title>
+  <path fill="none" stroke="#DD2E44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="M 50 89 C 42 79, 6 61, 6 35 C 6 20, 17 11, 29 11 C 38 11, 46 16, 50 26 C 54 16, 62 11, 71 11 C 83 11, 94 20, 94 35 C 94 61, 58 79, 50 89 Z"/>
+</svg>
